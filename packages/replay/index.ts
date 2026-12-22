@@ -48,7 +48,7 @@ export async function execute(d: Driver, m: Mapping, a: Action, trace: Trace[]) 
     t.ms = Math.round(performance.now() - start)
   }
 }
-type Options = { dir: string; offline: boolean; video: boolean; logs: boolean }
+type Options = { dir: string; offline: boolean; video: boolean; logs: boolean; quiet?: boolean }
 async function one(
   d: Driver,
   flow: Flow,
@@ -149,7 +149,8 @@ export async function runFlow(
         for (let r = 1; r <= rounds; r++) {
           const row = await one(driver, flow, p, variant, r, options)
           report.runs.push(row)
-          console.log(p, variant, r, row.outcome, row.actual ?? '-', row.error ?? '')
+          if (!options.quiet)
+            console.log(p, variant, r, row.outcome, row.actual ?? '-', row.error ?? '')
         }
     } finally {
       try {

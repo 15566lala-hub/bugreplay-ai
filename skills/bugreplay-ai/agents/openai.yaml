@@ -1,0 +1,4 @@
+interface:
+  display_name: "BugReplay AI"
+  short_description: "复现 Android、iOS 和 OHOS 缺陷并比较修复前后的结果"
+  default_prompt: "用 $bugreplay-ai 运行三端离线演示，汇总原版和候选版的读数并给出报告链接。"
