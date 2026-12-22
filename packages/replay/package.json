@@ -1,0 +1,5 @@
+{
+  "name": "@bugreplay/replay",
+  "private": true,
+  "type": "module"
+}

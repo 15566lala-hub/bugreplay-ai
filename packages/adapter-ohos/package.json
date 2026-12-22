@@ -1,0 +1,5 @@
+{
+  "name": "@bugreplay/adapter-ohos",
+  "private": true,
+  "type": "module"
+}

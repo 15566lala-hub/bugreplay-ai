@@ -1,0 +1,5 @@
+{
+  "name": "@bugreplay/device",
+  "private": true,
+  "type": "module"
+}

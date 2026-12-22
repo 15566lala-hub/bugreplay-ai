@@ -1,0 +1,5 @@
+{
+  "name": "@bugreplay/core",
+  "private": true,
+  "type": "module"
+}

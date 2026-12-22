@@ -1,0 +1,5 @@
+{
+  "name": "@bugreplay/adapter-ios",
+  "private": true,
+  "type": "module"
+}

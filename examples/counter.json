@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "计数器 · 单击加一",
+  "platforms": {
+    "android": {
+      "app": "io.bugreplay.counter.broken",
+      "candidate": "io.bugreplay.counter.fixed",
+      "controls": {
+        "reset": "label=\"Reset\"",
+        "add": "label=\"Add one\"",
+        "count": "id=\":id/counter\""
+      }
+    },
+    "ios": {
+      "app": "io.bugreplay.counter.broken",
+      "candidate": "io.bugreplay.counter.fixed",
+      "controls": { "reset": "id=\"reset\"", "add": "id=\"add\"", "count": "id=\"counter\"" }
+    },
+    "ohos": {
+      "app": "io.bugreplay.counter.broken",
+      "candidate": "io.bugreplay.counter.fixed",
+      "controls": { "reset": "id=\"reset\"", "add": "id=\"add\"", "count": "id=\"counter\"" }
+    }
+  },
+  "steps": [
+    { "op": "tap", "target": "reset" },
+    { "op": "check", "target": "count", "value": "0" },
+    { "op": "tap", "target": "add" }
+  ],
+  "result": { "target": "count", "bug": "2", "expected": "1" }
+}

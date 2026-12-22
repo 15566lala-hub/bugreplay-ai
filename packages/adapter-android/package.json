@@ -1,0 +1,5 @@
+{
+  "name": "@bugreplay/adapter-android",
+  "private": true,
+  "type": "module"
+}

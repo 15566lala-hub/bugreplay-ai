@@ -1,0 +1,26 @@
+{
+  "name": "bugreplay-ai",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "bin": {
+    "bugreplay": "apps/cli/index.ts"
+  },
+  "scripts": {
+    "bugreplay": "node apps/cli/index.ts",
+    "demo": "node apps/cli/index.ts demo",
+    "check": "tsc --noEmit && eslint apps packages",
+    "format": "prettier --write apps packages examples"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "@types/node": "24.10.1",
+    "eslint": "9.39.1",
+    "typescript-eslint": "8.48.1",
+    "prettier": "3.7.4",
+    "vitest": "4.0.16"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "name": "@bugreplay/cli",
+  "private": true,
+  "type": "module"
+}

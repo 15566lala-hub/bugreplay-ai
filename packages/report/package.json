@@ -1,0 +1,5 @@
+{
+  "name": "@bugreplay/report",
+  "private": true,
+  "type": "module"
+}
