@@ -4,35 +4,49 @@
 
 用同一份 JSON 用例在 Android、iOS 或 OHOS 上回放操作，对比原版与候选版的界面读数，生成 HTML、Markdown 和 JSON 报告。
 
-## 安装 Codex Skill
+## 安装 Skill
 
-准备 [Node.js](https://nodejs.org/) 22.18 或更高版本。下载 [Skill 安装包](https://github.com/15566lala-hub/bugreplay-ai/releases/download/v0.2.0/bugreplay-ai-v0.2.0.zip) 和 [SHA-256 校验文件](https://github.com/15566lala-hub/bugreplay-ai/releases/download/v0.2.0/bugreplay-ai-v0.2.0.zip.sha256)。在两个文件所在的目录打开终端，首次安装时运行以下命令。
+BugReplay AI 可以在任意项目中使用。支持 [Agent Skills](https://agentskills.io/client-implementation/adding-skills-support) 且能执行本地命令的 Harness 可以通过 `SKILL.md` 加载它。其他 Harness、终端或 CI 可以[直接调用命令行](#从终端运行)。
+
+准备 [Node.js](https://nodejs.org/) 22.18 或更高版本，下载 [Skill 安装包](https://github.com/15566lala-hub/bugreplay-ai/releases/download/v0.2.0/bugreplay-ai-v0.2.0.zip) 和 [SHA-256 校验文件](https://github.com/15566lala-hub/bugreplay-ai/releases/download/v0.2.0/bugreplay-ai-v0.2.0.zip.sha256)。
+
+按使用范围选择安装目录。下表是常用路径，如果你的 Harness 使用其他目录，请将 `SKILLS_DIR` 设为它实际扫描的路径。
+
+| 使用范围 | 安装目录示例 |
+| --- | --- |
+| 当前用户的所有项目 | `~/.agents/skills/` |
+| 仅当前项目 | `<项目根目录>/.agents/skills/` |
+
+在下载目录打开终端。以下命令按用户安装。仅为一个项目安装时，将第一行改为 `SKILLS_DIR="/项目的绝对路径/.agents/skills"`。
 
 ```bash
+SKILLS_DIR="$HOME/.agents/skills"
 shasum -a 256 -c bugreplay-ai-v0.2.0.zip.sha256 &&
-  mkdir -p "$HOME/.agents/skills" &&
-  unzip -nq bugreplay-ai-v0.2.0.zip -d "$HOME/.agents/skills"
+  mkdir -p "$SKILLS_DIR" &&
+  unzip -nq bugreplay-ai-v0.2.0.zip -d "$SKILLS_DIR"
 ```
 
-也可以手动解压，将完整的 `bugreplay-ai` 文件夹放进 `~/.agents/skills/`。确认文件位于 `~/.agents/skills/bugreplay-ai/SKILL.md`。升级时先移走旧版文件夹。
+也可以手动解压，将完整的 `bugreplay-ai` 文件夹放进所选目录。确认 `bugreplay-ai/SKILL.md` 和 `bugreplay-ai/scripts/bugreplay.mjs` 都在。升级前先移走旧版文件夹。
 
-打开新的 Codex 对话，输入下面的请求。
+## 在 Harness 中使用
 
-> $bugreplay-ai 运行三端离线演示，汇总原版和候选版的读数，并给我报告链接。
+打开目标项目，刷新 Skill 列表或新建会话。按工具的调用方式选择 `bugreplay-ai`，然后输入以下请求。
 
-离线演示不需要连接设备。每个平台的计数器都会从 0 开始，点击一次加一按钮。原版每次显示 2，候选版每次显示 1。每版各跑 3 轮，三个平台共 18 轮。
+> 使用 bugreplay-ai 运行三端离线演示，汇总原版和候选版的读数，并给我报告链接。
+
+离线演示无需连接设备。每轮先把计数器重置为 0，再点击一次加一按钮。原版显示 2，候选版显示 1。每个平台的两个版本各跑 3 轮，三个平台共 18 轮。
 
 ## 从终端运行
 
-安装 Skill 后，在任意目录运行以下命令。
+切换到任意项目目录。沿用安装时的 `SKILLS_DIR`，如果换了终端或手动解压，请先将它设为包含 `bugreplay-ai` 文件夹的绝对路径。
 
 ```bash
-BR="$HOME/.agents/skills/bugreplay-ai/scripts/bugreplay.mjs"
+BR="$SKILLS_DIR/bugreplay-ai/scripts/bugreplay.mjs"
 node "$BR" demo
 node "$BR" help
 ```
 
-也可以直接从源码运行。以下命令和上面的安装方式任选一种即可。
+也可以直接从源码运行，无需安装 Skill。
 
 ```bash
 git clone https://github.com/15566lala-hub/bugreplay-ai.git

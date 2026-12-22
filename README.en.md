@@ -4,30 +4,44 @@
 
 Replay the same JSON test case on Android, iOS, or OHOS. Compare the values shown by the original and candidate builds, then review the results in HTML, Markdown, or JSON.
 
-## Install the Codex skill
+## Install the skill
 
-Install [Node.js](https://nodejs.org/) 22.18 or later. Download the [skill ZIP](https://github.com/15566lala-hub/bugreplay-ai/releases/download/v0.2.0/bugreplay-ai-v0.2.0.zip) and its [SHA-256 checksum](https://github.com/15566lala-hub/bugreplay-ai/releases/download/v0.2.0/bugreplay-ai-v0.2.0.zip.sha256). For a first-time installation, open a terminal in the directory containing both files and run these commands.
+Use BugReplay AI in any project. A harness that supports [Agent Skills](https://agentskills.io/client-implementation/adding-skills-support) and can run local commands can load the skill through `SKILL.md`. Other harnesses, terminals, and CI jobs can [run the CLI directly](#run-from-a-terminal).
+
+Install [Node.js](https://nodejs.org/) 22.18 or later. Download the [skill ZIP](https://github.com/15566lala-hub/bugreplay-ai/releases/download/v0.2.0/bugreplay-ai-v0.2.0.zip) and its [SHA-256 checksum](https://github.com/15566lala-hub/bugreplay-ai/releases/download/v0.2.0/bugreplay-ai-v0.2.0.zip.sha256).
+
+Choose where the skill should be available. These are common locations. If your harness scans a different directory, set `SKILLS_DIR` to that path.
+
+| Scope | Example directory |
+| --- | --- |
+| All projects for your user account | `~/.agents/skills/` |
+| One project | `<project-root>/.agents/skills/` |
+
+Open a terminal in the download directory. The commands below install the skill for your user account. For one project, replace the first line with `SKILLS_DIR="/absolute/path/to/project/.agents/skills"`.
 
 ```bash
+SKILLS_DIR="$HOME/.agents/skills"
 shasum -a 256 -c bugreplay-ai-v0.2.0.zip.sha256 &&
-  mkdir -p "$HOME/.agents/skills" &&
-  unzip -nq bugreplay-ai-v0.2.0.zip -d "$HOME/.agents/skills"
+  mkdir -p "$SKILLS_DIR" &&
+  unzip -nq bugreplay-ai-v0.2.0.zip -d "$SKILLS_DIR"
 ```
 
-You can also extract the ZIP manually and move the entire `bugreplay-ai` folder into `~/.agents/skills/`. Check that `~/.agents/skills/bugreplay-ai/SKILL.md` exists. When upgrading, move the old folder out of the skills directory first.
+You can also extract the ZIP manually and move the entire `bugreplay-ai` folder into the chosen directory. Check that it contains both `bugreplay-ai/SKILL.md` and `bugreplay-ai/scripts/bugreplay.mjs`. Move the old folder aside before upgrading.
 
-Start a new Codex conversation and try this prompt.
+## Use the skill in your harness
 
-> $bugreplay-ai Run the offline demo on all three platforms. Summarize the original and candidate readings and give me a link to the report.
+Open your project and refresh the skills list or start a new session. Select `bugreplay-ai` using your harness’s skill controls, then try this prompt.
+
+> Use bugreplay-ai to run the offline demo on all three platforms. Summarize the original and candidate readings and give me a link to the report.
 
 The offline demo uses a simulated counter and requires no connected devices. Each run resets the counter to 0 and taps the increment button once. The original build shows 2 and the candidate shows 1. Each build runs three times per platform, for 18 runs in total.
 
 ## Run from a terminal
 
-If you installed the skill, run these commands from any directory.
+Switch to any project directory and reuse the `SKILLS_DIR` value from installation. If you opened a new terminal or extracted the ZIP manually, set it to the absolute path of the directory containing the `bugreplay-ai` folder.
 
 ```bash
-BR="$HOME/.agents/skills/bugreplay-ai/scripts/bugreplay.mjs"
+BR="$SKILLS_DIR/bugreplay-ai/scripts/bugreplay.mjs"
 node "$BR" demo
 node "$BR" help
 ```
