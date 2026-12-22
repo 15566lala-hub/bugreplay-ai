@@ -1,5 +1,7 @@
 # BugReplay AI
 
+**简体中文** · [English](README.en.md)
+
 用同一份 JSON 用例在 Android、iOS 或 OHOS 上回放操作，对比原版与候选版的界面读数，生成 HTML、Markdown 和 JSON 报告。
 
 ## 安装 Codex Skill
